@@ -1,16 +1,9 @@
-import { Component, input } from '@angular/core';
-import { CountryModel } from '../../models/country.model';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-country-card',
-  standalone: true,
   imports: [],
   templateUrl: './country-card.html',
   styleUrl: './country-card.css',
 })
-export class CountryCard {
-
-  
-  country = input.required<CountryModel>();
-
-}
+export class CountryCard {}
