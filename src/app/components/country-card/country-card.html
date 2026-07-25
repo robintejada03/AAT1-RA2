@@ -1,1 +1,22 @@
-<p>country-card works!</p>
+<div class="card">
+
+    <img 
+    [src]="country().flag.url_png" 
+    [alt]="country().names.common">
+
+
+    <h2>{{country().names.common}}</h2>
+
+    <p>
+        <strong>Capital: </strong>
+        {{country().capitals.length ? country().capitals[0].name : 'Sin capital'}}
+
+
+    </p>
+
+
+    <p>
+        <strong>Continente:</strong>
+        {{country().continents[0]}}
+    </p>
+</div>
