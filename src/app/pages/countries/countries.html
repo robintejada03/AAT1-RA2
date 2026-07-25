@@ -1,1 +1,34 @@
-<p>countries works!</p>
+<h1>Buscar países</h1>
+
+<input type="text" placeholder="Buscar por nombre" [(ngModel)]="busquedaText" (input)="filtrarPaises()">
+<!--Este es el metodo-->
+<br>
+<div class="countries-container">
+
+    <div class="country-card" *ngFor="let country of filtroPaises()">
+
+        <div class="flag">
+            {{ country.flag?.emoji || '🇦🇨' }}
+        </div>
+        
+        <h2>
+            {{ country.names?.common }}
+        </h2>
+
+        <p>
+            Capital:
+            {{ country.capitals?.[0]?.name || 'No disponible' }}
+        </p>
+
+
+        <p>
+            Región:
+            {{ country.region }}
+        </p>
+
+        <p>
+            Población:
+            {{ country.population | number }}
+        </p>
+
+    </div>
