@@ -1,4 +1,4 @@
-.country-card {
+.card{
 
   background-color: #b4ceb3;
 
@@ -15,11 +15,13 @@
 
   transition: transform 0.3s ease,
               box-shadow 0.3s ease;
+  
+  
 
 }
 
 
-.country-card:hover {
+.card:hover {
 
   transform: translateY(-8px);
 
@@ -29,13 +31,9 @@
 }
 
 
-.flag {
-    font-size: 80px;
-    margin-bottom: 15px;
-}
 
 
-.country-card h2 {
+.card h2 {
 
   color: #546a76;
 
@@ -46,7 +44,7 @@
 }
 
 
-.country-card p {
+.card p {
 
   background-color: #fad4d8;
 
@@ -60,4 +58,26 @@
 
   font-weight: 600;
 
+}
+
+.card img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.card button{
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #546A76;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.card button:hover{
+    background-color: #41545e;
 }

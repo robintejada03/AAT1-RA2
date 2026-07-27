@@ -1,1 +1,39 @@
-<p>navbar works!</p>
+<nav class="navbar">
+
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/128/2947/2947656.png" alt="Logo">
+        <a routerLink="/">Portal Mundial</a>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()">
+        ☰
+    </button>
+
+    <ul class="menu" [class.activoMenu]="menuAbierto">
+
+        <li>
+            <a routerLink="/" routerLinkActive="activo"
+               [routerLinkActiveOptions]="{exact:true}">
+                Inicio
+            </a>
+        </li>
+
+        <li>
+            <a routerLink="/countries" routerLinkActive="activo">
+                Países
+            </a>
+        </li>
+
+        <li>
+            <a routerLink="/about" routerLinkActive="activo">
+                Acerca de
+            </a>
+        </li>
+
+        <li>
+            <button routerLink="/countries" routerLinkActive="activo">Empezar</button>
+        </li>
+
+    </ul>
+
+</nav>

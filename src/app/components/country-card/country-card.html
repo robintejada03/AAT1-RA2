@@ -2,7 +2,7 @@
 
     <img 
     [src]="country().flag.url_png" 
-    [alt]="country().names.common">
+    [alt]="'Bandera de ' + country().names.common">
 
 
     <h2>{{country().names.common}}</h2>
@@ -19,4 +19,10 @@
         <strong>Continente:</strong>
         {{country().continents[0]}}
     </p>
+
+  <button
+  class="btn-detail"
+  [routerLink]="['/country', country().codes.alpha_3]">
+  Ver detalles
+</button>
 </div>

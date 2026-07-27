@@ -1,0 +1,244 @@
+/* Contenedor principal */
+.country-detail-article {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #546A76;
+  border: 1px solid #88A0A8;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+}
+
+/* Botón de regreso */
+.navigation-actions {
+  max-width: 800px;
+  margin: 15px auto;
+  padding: 0 10px;
+}
+
+.btn-back {
+  background-color: #546A76;
+  color: #ffffff;
+  border: 1px solid #DBD3C9;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-back:hover {
+  background-color: #88A0A8;
+}
+
+/* Encabezado */
+.country-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.country-header h1 {
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.official-name {
+  font-size: 14px;
+  color: #DBD3C9;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background-color: #88A0A8;
+  margin: 15px 0;
+}
+
+/* ==========================================
+   TARJETAS DE SÍMBOLOS PATRIOS
+   ========================================== */
+.symbols-section {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.symbol-card {
+  background: #DBD3C9;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  padding: 15px;
+  text-align: center;
+  flex: 1;
+  min-width: 200px;
+  max-width: 280px;
+}
+
+.symbol-card h2 {
+  font-size: 16px;
+  color: #546A76;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #88A0A8;
+  padding-bottom: 5px;
+}
+
+.symbol-card img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 120px;
+  background-color: #ffffff;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+/* ==========================================
+   INFORMACIÓN GENERAL
+   ========================================== */
+.info-section h2 {
+  font-size: 18px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list li {
+  padding: 8px 10px;
+  border-bottom: 1px solid #88A0A8;
+  font-size: 14px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.info-list li strong {
+  color: #DBD3C9;
+}
+
+/* Fronteras */
+.borders-list {
+  margin-top: 15px;
+  padding: 10px;
+  background: #B4CEB3;
+  border-left: 4px solid #ffffff;
+  border-radius: 4px;
+}
+
+.borders-list h3 {
+  font-size: 14px;
+  color: #2d3b42;
+  margin-bottom: 5px;
+}
+
+.borders-list p {
+  margin: 0;
+  font-size: 14px;
+  color: #2d3b42;
+}
+
+/* Mapa */
+.maps-section {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.maps-section h3 {
+  font-size: 16px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+#google-map {
+  width: 100%;
+  height: 300px;
+  border: 1px solid #88A0A8;
+  border-radius: 4px;
+}
+
+#leaflet-map {
+  width: 100%;
+  height: 350px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 0;
+}
+
+#leaflet-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+.maps-links {
+  margin-top: 8px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.maps-links a {
+  color: #DBD3C9;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.maps-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Estados de carga y error */
+.state-container {
+  max-width: 400px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #DBD3C9;
+  border-radius: 6px;
+  background: #fff;
+  color: #546A76;
+}
+
+.error-container {
+  border-color: #FAD4D8;
+  background-color: #fff8f8;
+}
+
+.error-container button {
+  background-color: #546A76;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.error-container button:hover {
+  background-color: #88A0A8;
+}
+/* Botón de enlace directo a Google Maps */
+.btn-maps-direct {
+  display: inline-block;
+  background-color: #DBD3C9;
+  color: #546A76;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+  border: 1px solid #ffffff;
+}
+
+.btn-maps-direct:hover {
+  background-color: #ffffff;
+  color: #2d3b42;
+  text-decoration: none;
+}

@@ -1,1 +1,77 @@
-<p>country-detail works!</p>
+
+<nav class="navigation-actions">
+  <button (click)="goBack()" class="btn-back">← Volver al listado</button>
+</nav>
+
+<div *ngIf="loading" class="state-container">
+  <p>Cargando información del país...</p>
+</div>
+
+<article *ngIf="!loading && !error && country" class="country-detail-article">
+  <header class="country-header">
+    <h1>{{ getCommonName() }}</h1>
+    <p class="official-name"><em>{{ getOfficialName() }}</em></p>
+  </header>
+
+  <hr>
+
+  
+  <section class="symbols-section">
+    <div class="symbol-card" *ngIf="getFlagUrl(country)">
+      <h2>Bandera</h2>
+      <img 
+        [src]="getFlagUrl(country)" 
+        [alt]="'Bandera oficial de ' + getCommonName()"
+        width="220"
+      >
+    </div>
+
+    <div class="symbol-card" *ngIf="getCoatOfArms(country)">
+      <h2>Escudo</h2>
+      <img 
+        [src]="getCoatOfArms(country)" 
+        [alt]="'Escudo oficial de ' + getCommonName()"
+        width="120"
+      >
+    </div>
+  </section>
+
+  <hr>
+
+ 
+  <section class="info-section">
+    <h2>Información General</h2>
+    
+    <ul class="info-list">
+      <li><strong>Nombre oficial:</strong> {{ getOfficialName() }}</li>
+      <li><strong>Capital:</strong> {{ getCapital() }}</li>
+      <li><strong>Región:</strong> {{ country?.region || 'No disponible' }}</li>
+      <li><strong>Subregión:</strong> {{ country?.subregion || 'No disponible' }}</li>
+      <li><strong>Población:</strong> {{ formatPopulation(country?.population) }} hab.</li>
+      <li><strong>Área territorial:</strong> {{ formatArea(country?.area) }}</li>
+      <li><strong>Idiomas:</strong> {{ getLanguages(country?.languages) }}</li>
+      <li><strong>Moneda(s):</strong> {{ getCurrencies(country?.currencies) }}</li>
+      <li><strong>Zona horaria:</strong> {{ getTimezones() }}</li>
+      <li><strong>Código CCA3:</strong> {{ country?.codes?.alpha_3 || country?.cca3 || countryCode }}</li>
+    </ul>
+
+    <!-- Fronteras -->
+    <div *ngIf="getBorders()" class="borders-list">
+      <h3>Países fronterizos:</h3>
+      <p>{{ getBorders() }}</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Enlace directo a Google Maps -->
+  <div class="maps-section" style="text-align: center; margin-top: 20px;">
+    <h3>Ubicación Geográfica</h3>
+    <a [href]="getGoogleMapsUrl()" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="btn-maps-direct">
+      Ver ubicación de {{ getCommonName() }} en Google Maps
+    </a>
+  </div>
+</article>

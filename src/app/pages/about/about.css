@@ -1,0 +1,41 @@
+.Titulo{
+    text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.3);
+    color: #546A76;
+    text-align: center;
+}
+
+.integrantes{
+     
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.integrantes li {
+  width: 100%;
+  text-align: center;
+}
+    
+
+.titulo2{
+    text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.3);
+    color: #546A76;
+    text-align: center;
+    background-color:  #B4CEB3;
+    padding: 20px;
+}
+
+.integrantes li{
+
+    background-color:#88A0A8;
+    margin: 10px;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    color: #DBD3C9;
+}
