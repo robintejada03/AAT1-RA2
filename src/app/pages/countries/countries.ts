@@ -36,10 +36,10 @@ export class Countries implements OnInit {
 
     this.countryService.getAllCountries()
       .subscribe({
-        next: (data) => {
+        next: (response) => {
 
-          this.countries = data;
-          this.filtroPaises = data;
+          this.countries = response ?? [];
+          this.filtroPaises = this.countries;
 
         },
         error: (err) => {
@@ -55,9 +55,9 @@ export class Countries implements OnInit {
     this.countryService
       .searchByName(this.busquedaText)
       .subscribe({
-        next: (data) => {
+        next: (response) => {
 
-          this.filtroPaises = data;
+          this.filtroPaises = response ?? [];
 
         },
         error: (err) => {

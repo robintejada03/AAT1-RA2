@@ -22,12 +22,12 @@
 
       <div class="hero-buttons">
 
-        <button class="primary-btn">
+        <button class="primary-btn" (click)="showAllCountries()">
           Ver todos los países
         </button>
 
-        <button class="secondary-btn">
-          Saber más
+        <button class="secondary-btn" (click)="loadCountries()">
+          Actualizar
         </button>
 
       </div>
@@ -35,221 +35,127 @@
     </div>
 
     <div class="hero-image">
-
       <img
         src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900"
         alt="Mapa del mundo">
-
     </div>
 
   </section>
 
   <!-- BUSCADOR -->
+<section class="search-section">
 
-  <section class="search-section">
+  <div class="search-box">
 
-    <div class="search-box">
+    <span class="search-icon">🔍</span>
 
-      <input
-        type="text"
-        placeholder="Buscar un país...">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      (input)="searchCountry()"
+      placeholder="Buscar un país...">
 
-      <button>
-        Buscar
+  </div>
+
+</section>
+
+  <!-- FILTROS -->
+  <section class="filter-section">
+
+    <h2>{{ getCountriesCount() }} países disponibles</h2>
+
+    <div class="filters">
+
+      <button
+        [class.active]="selectedContinent === 'Todos'"
+        (click)="filterByContinent('Todos')">
+        Todos
+      </button>
+
+      <button
+        [class.active]="selectedContinent === 'America'"
+        (click)="filterByContinent('America')">
+        América
+      </button>
+
+      <button
+        [class.active]="selectedContinent === 'Europe'"
+        (click)="filterByContinent('Europe')">
+        Europa
+      </button>
+
+      <button
+        [class.active]="selectedContinent === 'Asia'"
+        (click)="filterByContinent('Asia')">
+        Asia
+      </button>
+
+      <button
+        [class.active]="selectedContinent === 'Africa'"
+        (click)="filterByContinent('Africa')">
+        África
+      </button>
+
+      <button
+        [class.active]="selectedContinent === 'Oceania'"
+        (click)="filterByContinent('Oceania')">
+        Oceanía
       </button>
 
     </div>
 
   </section>
 
-  <!-- FILTROS -->
-
-  <section class="filter-section">
-
-    <h2>249 países disponibles</h2>
-
-    <div class="filters">
-
-      <button>Todos</button>
-      <button>América</button>
-      <button>Europa</button>
-      <button>Asia</button>
-      <button>África</button>
-      <button>Oceanía</button>
-
-    </div>
-
+  <!-- LOADING -->
+  <section class="countries" *ngIf="loading">
+    <h2>Cargando países...</h2>
   </section>
 
-  <!-- DESTACADOS -->
+  <!-- ERROR -->
+  <section class="countries" *ngIf="!loading && errorMessage">
+    <h2>{{ errorMessage }}</h2>
+    <button (click)="loadCountries()">Reintentar</button>
+  </section>
 
-  <section class="countries">
+  <!-- SIN RESULTADOS -->
+  <section class="countries" *ngIf="!loading && !errorMessage && filteredCountries.length === 0">
+    <h2>No se encontraron países con ese criterio</h2>
+  </section>
 
-    <h2>Países destacados</h2>
+  <!-- PAÍSES -->
+  <section class="countries" *ngIf="!loading && !errorMessage && filteredCountries.length > 0">
+
+    <h2>Países</h2>
 
     <div class="cards">
 
-      <!-- CARD -->
+      <article class="card" *ngFor="let country of filteredCountries">
 
-      <article class="card">
-
-        <span class="continent america">
-          América
+        <span
+          class="continent"
+          [ngClass]="{
+            'america': country.continents?.[0]?.includes('America'),
+            'europe': country.continents?.[0] === 'Europe',
+            'asia': country.continents?.[0] === 'Asia',
+            'africa': country.continents?.[0] === 'Africa',
+            'oceania': country.continents?.[0] === 'Oceania'
+          }">
+          {{ country.continents?.[0] }}
         </span>
 
         <img
-          src="https://flagcdn.com/w320/gt.png"
-          alt="Guatemala">
+          [src]="country.flag?.url_png"
+          [alt]="country.names?.common">
 
         <div class="card-content">
 
-          <h3>Guatemala</h3>
+          <h3>{{ country.names?.common }}</h3>
 
           <p>
-            Ciudad de Guatemala
+            {{ country.capitals?.length ? country.capitals[0].name : 'Sin capital registrada' }}
           </p>
 
-          <button>
-            Ver detalles →
-          </button>
-
-        </div>
-
-      </article>
-
-      <!-- CARD -->
-
-      <article class="card">
-
-        <span class="continent europe">
-          Europa
-        </span>
-
-        <img
-          src="https://flagcdn.com/w320/pt.png"
-          alt="Portugal">
-
-        <div class="card-content">
-
-          <h3>Portugal</h3>
-
-          <p>
-            Lisboa
-          </p>
-
-          <button>
-            Ver detalles →
-          </button>
-
-        </div>
-
-      </article>
-
-      <!-- CARD -->
-
-      <article class="card">
-
-        <span class="continent asia">
-          Asia
-        </span>
-
-        <img
-          src="https://flagcdn.com/w320/jp.png"
-          alt="Japón">
-
-        <div class="card-content">
-
-          <h3>Japón</h3>
-
-          <p>
-            Tokio
-          </p>
-
-          <button>
-            Ver detalles →
-          </button>
-
-        </div>
-
-      </article>
-
-      <!-- CARD -->
-
-      <article class="card">
-
-        <span class="continent africa">
-          África
-        </span>
-
-        <img
-          src="https://flagcdn.com/w320/za.png"
-          alt="Sudáfrica">
-
-        <div class="card-content">
-
-          <h3>Sudáfrica</h3>
-
-          <p>
-            Pretoria
-          </p>
-
-          <button>
-            Ver detalles →
-          </button>
-
-        </div>
-
-      </article>
-
-      <!-- CARD -->
-
-      <article class="card">
-
-        <span class="continent oceania">
-          Oceanía
-        </span>
-
-        <img
-          src="https://flagcdn.com/w320/au.png"
-          alt="Australia">
-
-        <div class="card-content">
-
-          <h3>Australia</h3>
-
-          <p>
-            Canberra
-          </p>
-
-          <button>
-            Ver detalles →
-          </button>
-
-        </div>
-
-      </article>
-
-      <!-- CARD -->
-
-      <article class="card">
-
-        <span class="continent america">
-          América
-        </span>
-
-        <img
-          src="https://flagcdn.com/w320/br.png"
-          alt="Brasil">
-
-        <div class="card-content">
-
-          <h3>Brasil</h3>
-
-          <p>
-            Brasilia
-          </p>
-
-          <button>
+          <button (click)="viewDetails(country)">
             Ver detalles →
           </button>
 
@@ -261,55 +167,93 @@
 
   </section>
 
-  <!-- INFORMACIÓN -->
+  <!-- MODAL DE DETALLES -->
+  <div class="modal-overlay" *ngIf="selectedCountry" (click)="closeDetails()">
 
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <button class="modal-close" (click)="closeDetails()">✕</button>
+
+      <img
+        [src]="selectedCountry.flag?.url_png"
+        [alt]="selectedCountry.names?.common"
+        class="modal-flag">
+
+      <h2>{{ selectedCountry.names?.common }}</h2>
+      <p class="modal-official">{{ selectedCountry.names?.official }}</p>
+
+      <div class="modal-grid">
+
+        <div>
+          <strong>Capital:</strong>
+          {{ selectedCountry.capitals?.length ? selectedCountry.capitals[0].name : 'No disponible' }}
+        </div>
+
+        <div>
+          <strong>Continente:</strong>
+          {{ selectedCountry.continents?.[0] || 'No disponible' }}
+        </div>
+
+        <div>
+          <strong>Región:</strong>
+          {{ selectedCountry.region }} / {{ selectedCountry.subregion }}
+        </div>
+
+        <div>
+          <strong>Población:</strong>
+          {{ selectedCountry.population | number }}
+        </div>
+
+        <div>
+          <strong>Extensión:</strong>
+          {{ selectedCountry.area?.kilometers | number }} km²
+        </div>
+
+        <div>
+          <strong>Idiomas:</strong>
+          {{ getLanguagesText(selectedCountry) }}
+        </div>
+
+        <div>
+          <strong>Monedas:</strong>
+          {{ getCurrenciesText(selectedCountry) }}
+        </div>
+
+        <div *ngIf="selectedCountry.borders?.length">
+          <strong>Fronteras:</strong>
+          {{ selectedCountry.borders?.join(', ') }}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- INFORMACIÓN -->
   <section class="information">
 
     <div class="info-box">
-
       <h3>🌎 Información actualizada</h3>
-
-      <p>
-        Todos los datos provienen de la API REST Countries,
-        ofreciendo información actualizada sobre cada país del mundo.
-      </p>
-
+      <p>Todos los datos provienen de REST Countries API.</p>
     </div>
 
     <div class="info-box">
-
       <h3>⚡ Búsqueda rápida</h3>
-
-      <p>
-        Encuentra cualquier país en segundos mediante nombre,
-        continente o capital.
-      </p>
-
+      <p>Busca países por nombre o continente.</p>
     </div>
 
     <div class="info-box">
-
       <h3>📊 Datos completos</h3>
-
-      <p>
-        Capital, idiomas, moneda, bandera, población,
-        superficie y mucho más.
-      </p>
-
+      <p>Capital, población, idiomas, moneda, bandera y mucho más.</p>
     </div>
 
   </section>
 
   <!-- FOOTER -->
-
   <footer>
-
     <h3>Portal Mundial de Países</h3>
-
-    <p>
-      Datos proporcionados por REST Countries API
-    </p>
-
+    <p>Datos proporcionados por REST Countries API</p>
   </footer>
 
 </div>

@@ -1,88 +1,77 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable, forkJoin, map, of, shareReplay, switchMap } from 'rxjs';
-import { CountryModel, CountryApiResponse } from '../models/country.model';
-import { environment } from '../../environments/environment';
+import { EMPTY, Observable } from 'rxjs';
+import { expand, reduce } from 'rxjs/operators';
+import { CountryApiResponse, CountryModel } from '../models/country.model';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class CountryService {
-  private http = inject(HttpClient);
 
-  // Cache en memoria: una vez cargado, no se vuelve a pedir a la API.
-  private countries$: Observable<CountryModel[]> | null = null;
+  // ⚠️ En un proyecto real esto no debería ir hardcodeado en el frontend.
+  private readonly apiKey = 'rc_live_bbefb2c9414d42b7a231c2d2766cf988';
+  private readonly baseUrl = 'https://api.restcountries.com/countries/v5';
 
-  // Límite máximo permitido por página en el plan gratuito.
-  private readonly PAGE_SIZE = 100;
+  // Nombre correcto del parámetro es "response_fields", no "fields"
+  private readonly responseFields =
+    'names,capitals,flag,continents,region,subregion,population,area,languages,currencies,timezones,borders';
 
-  private readonly baseUrl = environment.apiUrl; // https://api.restcountries.com/countries/v5
+  // Máximo permitido en el plan Free
+  private readonly pageSize = 100;
+
+  constructor(private http: HttpClient) {}
 
   private buildHeaders(): HttpHeaders {
     return new HttpHeaders({
-      Authorization: `Bearer ${environment.apiKey}`
+      Authorization: `Bearer ${this.apiKey}`
     });
   }
 
-  private fetchPage(offset: number): Observable<CountryApiResponse> {
-    const params = new HttpParams()
-      .set('limit', this.PAGE_SIZE)
-      .set('offset', offset)
-      .set('response_fields_omit', 'names.translations,names.native,economy');
+  private fetchPage(offset: number, query?: string): Observable<CountryApiResponse> {
+
+    let params = new HttpParams()
+      .set('response_fields', this.responseFields)
+      .set('limit', this.pageSize.toString())
+      .set('offset', offset.toString());
+
+    if (query) {
+      params = params.set('q', query);
+    }
 
     return this.http.get<CountryApiResponse>(this.baseUrl, {
       headers: this.buildHeaders(),
       params
     });
+
+  }
+
+  // Pide páginas sucesivas mientras meta.more sea true, y las junta en un solo arreglo
+  private fetchAllPages(query?: string): Observable<CountryModel[]> {
+
+    return this.fetchPage(0, query).pipe(
+
+      expand(response =>
+        response.data.meta.more
+          ? this.fetchPage(response.data.meta.offset + response.data.meta.count, query)
+          : EMPTY
+      ),
+
+      reduce(
+        (acc: CountryModel[], response) => acc.concat(response.data.objects),
+        [] as CountryModel[]
+      )
+
+    );
+
   }
 
   getAllCountries(): Observable<CountryModel[]> {
-    if (!this.countries$) {
-      this.countries$ = this.fetchPage(0).pipe(
-        switchMap(firstPage => {
-          const allObjects = [...firstPage.data.objects];
-          const total = firstPage.data.meta.total;
-
-          if (total > this.PAGE_SIZE) {
-            const remainingOffsets: number[] = [];
-            for (let offset = this.PAGE_SIZE; offset < total; offset += this.PAGE_SIZE) {
-              remainingOffsets.push(offset);
-            }
-
-            const remainingRequests = remainingOffsets.map(offset => this.fetchPage(offset));
-
-            return forkJoin(remainingRequests).pipe(
-              map(pages => {
-                pages.forEach(page => allObjects.push(...page.data.objects));
-                return allObjects;
-              })
-            );
-          }
-
-          return of(allObjects);
-        }),
-        shareReplay(1)
-      );
-    }
-    return this.countries$;
+    return this.fetchAllPages();
   }
 
   searchByName(name: string): Observable<CountryModel[]> {
-    const term = name.trim().toLowerCase();
-    return this.getAllCountries().pipe(
-      map(countries =>
-        term ? countries.filter(c => c.names.common.toLowerCase().includes(term)) : countries
-      )
-    );
+    return this.fetchAllPages(name);
   }
 
-  getByContinent(continent: string): Observable<CountryModel[]> {
-    return this.getAllCountries().pipe(
-      map(countries => countries.filter(c => c.continents.includes(continent)))
-    );
-  }
-
-  getByCode(alpha3: string): Observable<CountryModel | undefined> {
-    return this.getAllCountries().pipe(
-      map(countries => countries.find(c => c.codes.alpha_3 === alpha3))
-    );
-  }
 }
