@@ -1,0 +1,43 @@
+.not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 70vh;
+    padding: 24px;
+}
+
+.not-found__code {
+    font-size: 96px;
+    font-weight: 700;
+    color: #546A76;
+    line-height: 1;
+}
+
+.not-found__title {
+    font-size: 24px;
+    color: #546A76;
+    margin: 16px 0 8px;
+}
+
+.not-found__text {
+    color: #88A0A8;
+    font-size: 14px;
+    max-width: 400px;
+    margin-bottom: 24px;
+}
+
+.not-found__btn {
+    background: #FAD4D8;
+    color: #546A76;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    transition: transform 0.15s ease;
+}
+
+.not-found__btn:hover {
+    transform: translateY(-2px);
+}

@@ -29,10 +29,11 @@ export class Home implements OnInit {
   // País seleccionado para el modal de detalles
   selectedCountry: CountryModel | null = null;
 
-  constructor(private countryService: CountryService) {}
+  constructor(private countryService: CountryService) { }
 
   ngOnInit(): void {
-    this.loadCountries();
+
+    setTimeout(() => this.loadCountries());
   }
 
   loadCountries(): void {
@@ -43,24 +44,15 @@ export class Home implements OnInit {
     this.countryService.getAllCountries().subscribe({
 
       next: (response) => {
-  this.countries = response ?? [];
-  this.filteredCountries = [...this.countries];
-
-        Promise.resolve().then(() => {
-          this.loading = false;
-        });
-
+        this.countries = response ?? [];
+        this.filteredCountries = [...this.countries];
+        this.loading = false;
       },
 
       error: (err) => {
-
         console.error('Error cargando países:', err);
         this.errorMessage = 'No se pudieron cargar los países. Intenta de nuevo.';
-
-        Promise.resolve().then(() => {
-          this.loading = false;
-        });
-
+        this.loading = false;
       }
 
     });
